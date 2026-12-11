@@ -1,0 +1,7 @@
+[
+    {"title": "Track A", "genre": "Rock", "duration": 180, "bpm": 120},
+    {"title": "Track B", "genre": "Pop", "duration": 220, "bpm": 100},
+    {"title": "Track C", "genre": "Rock", "duration": 150, "bpm": 110},
+    {"title": "Track D", "genre": "Rap", "duration": 190, "bpm": 140},
+    {"title": "Track E", "genre": "Rap", "duration": 240, "bpm": 90}
+]

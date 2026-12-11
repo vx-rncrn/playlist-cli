@@ -1,3 +1,6 @@
+from pathlib import Path
+import logging
+import sys
 import argparse
 import json
 from contextlib import redirect_stdout
@@ -82,16 +85,89 @@ def mode_stats(data):
 def main() -> int:
     args = parse_args()
 
-    with open(args.input, encoding="utf-8") as file:
-        data = json.load(file)
+    log_path = Path(__file__).parent / "data" / "app.log"
+
+    try:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        logging.basicConfig(
+            filename=log_path,
+            filemode="a",
+            encoding="utf-8",
+            level=logging.INFO,
+            format="[%(asctime)s] [%(levelname)s] %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S"
+        )
+    except OSError:
+        print("Error: cannot create log")
+        return 2
+
+    logging.info("Application started")
+    logging.info("Arguments: %s", args)
+
+    input_path = Path(args.input)
+
+    try:
+        text = input_path.read_text(encoding="utf-8")
+    except OSError:
+        print("Error: cannot read", input_path)
+        logging.error("Input file error")
+        return 1
+    except UnicodeError:
+        print("Error: invalid encoding")
+        logging.error("Invalid encoding")
+        return 3
+
+    try:
+        if not text.strip():
+            print("Warning: empty file")
+            logging.warning("Empty input file")
+            data = []
+        else:
+            data = json.loads(text)
+
+        if not isinstance(data, list):
+            raise ValueError()
+
+        for track in data:
+            if not isinstance(track, dict):
+                raise ValueError()
+            if not isinstance(track.get("title"), str):
+                raise ValueError()
+            if not isinstance(track.get("genre"), str):
+                raise ValueError()
+            if type(track.get("duration")) is not int:
+                raise ValueError()
+            if type(track.get("bpm")) is not int:
+                raise ValueError()
+
+    except ValueError:
+        print("Error: invalid JSON format")
+        logging.error("Invalid JSON format")
+        return 3
+
+    logging.info("Loaded %s tracks", len(data))
+    logging.info("Filters: %s", [
+        f.__name__ for f in build_filters(args)
+    ])
+    logging.info("Mode: %s", args.mode)
 
     if args.mode == "process":
         result = mode_process(data, args)
+        output_path = Path(args.output)
 
-        with open(args.output, "w", encoding="utf-8") as file:
-            json.dump(result, file, indent=4, ensure_ascii=False)
+        try:
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_path.write_text(
+                json.dumps(result, indent=4, ensure_ascii=False),
+                encoding="utf-8"
+            )
+        except OSError:
+            print("Error: cannot write", output_path)
+            logging.error("Output file error")
+            return 2
 
-        print("Saved:", args.output)
+        print("Saved:", output_path)
+        logging.info("Saved result: %s", output_path)
 
     elif args.mode == "analyze":
         mode_analyze(data, args)
@@ -99,8 +175,9 @@ def main() -> int:
     else:
         mode_stats(data)
 
+    logging.info("Processing completed")
+    logging.info("Application finished")
     return 0
 
-
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

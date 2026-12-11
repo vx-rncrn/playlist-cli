@@ -21,3 +21,14 @@ class Playlist:
 
     def history(self) -> list[str]:
         return self._history.copy()
+    
+    
+def show_stats(data: list[dict]) -> None:
+    """Вывод статистики плейлиста."""
+    print("Tracks:", len(Playlist(data)))
+    print("Genres:", sorted({t["genre"] for t in data}))
+    print("Total duration:", sum(t["duration"] for t in data))
+
+    if data:
+        print("Average BPM:", sum(t["bpm"] for t in data) / len(data))
+    

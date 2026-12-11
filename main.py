@@ -5,6 +5,7 @@ import argparse
 import json
 from contextlib import redirect_stdout
 from io import StringIO
+from src.playlistcli.analyzers.analyzer import show_stats
 
 from src.playlistcli import (
     create_genre_filter,
@@ -74,12 +75,7 @@ def mode_analyze(data, args):
 
 
 def mode_stats(data):
-    print("Tracks:", len(Playlist(data)))
-    print("Genres:", sorted({t["genre"] for t in data}))
-    print("Total duration:", sum(t["duration"] for t in data))
-
-    if data:
-        print("Average BPM:", sum(t["bpm"] for t in data) / len(data))
+    show_stats(data)
 
 
 def main() -> int:

@@ -95,3 +95,6 @@ python -m pytest -q
 
 Д. Ф., группа ИТ-3.
 ПГНИУ, 2026.
+
+## Repository
+https://github.com/vx-rncrn/playlist-cli

@@ -1,1 +1,97 @@
-# Playlist Manager
+﻿# Playlist Manager
+
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Tests](https://img.shields.io/badge/Tests-14_passed-green)
+
+Консольная утилита для фильтрации, анализа и обработки музыкальных плейлистов.
+
+## Вариант
+
+Лабораторная работа №10.
+Вариант ЛР №8: Closure_5.
+Предметная область: музыкальные плейлисты.
+
+## Формат данных
+
+Используется JSON, поскольку он позволяет удобно хранить список треков с их характеристиками.
+
+## Структура проекта
+
+```
+playlist-cli/
+├── main.py
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── .gitignore
+├── data/
+│   └── input.json
+├── src/
+│   └── playlistcli/
+│       ├── factories/
+│       ├── decorators/
+│       ├── analyzers/
+│       └── pipeline/
+└── tests/
+```
+
+## Установка
+
+Проект проверен на Python 3.14.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Примеры запуска
+
+```bash
+python main.py --help
+python main.py -i data/input.json -o data/output.json -m process
+python main.py -i data/input.json -m analyze
+python main.py -i data/input.json -m stats
+python main.py -i data/input.json -o data/output.json -m process --genre Rock
+python main.py -i data/input.json -o data/output.json -m process --max-seconds 200 --bpm 90 130 -v
+```
+
+## Входные данные
+
+```json
+[
+    {
+        "title": "Track A",
+        "genre": "Rock",
+        "duration": 180,
+        "bpm": 120
+    }
+]
+```
+
+Продолжительность указывается в секундах.
+
+## Аргументы CLI
+
+| Аргумент | Назначение |
+|---|---|
+| -h, --help | Справка |
+| -i, --input | Входной JSON-файл |
+| -o, --output | Выходной JSON-файл |
+| -m, --mode | process, analyze, stats |
+| -v, --verbose | Подробный вывод |
+| --genre | Фильтр по жанру |
+| --max-seconds | Максимальная длительность |
+| --bpm | Диапазон BPM |
+
+## Тестирование
+
+```bash
+python -m pytest -q
+```
+
+Результат: 14 успешно пройденных тестов.
+
+## Автор
+
+Д. Ф., группа ИТ-3.
+ПГНИУ, 2026.

@@ -3,3 +3,8 @@ __pycache__/
 .venv/
 data/output.*
 data/app.log
+
+data/app.log
+*.prof
+*.out
+*.zip

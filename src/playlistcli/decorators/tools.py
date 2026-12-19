@@ -1,13 +1,17 @@
+import logging
 from functools import wraps
 from typing import Callable
 
+
+
+logger = logging.getLogger("playlistcli")
 
 def log_calls(func: Callable) -> Callable:
     """Логирование вызовов."""
     @wraps(func)
     def wrapper(*args, **kwargs):
         result = func(*args, **kwargs)
-        print(func.__name__, args, kwargs, result)
+        logger.debug("%s args=%s kwargs=%s result=%s", func.__name__, args, kwargs, result)
         return result
     return wrapper
 

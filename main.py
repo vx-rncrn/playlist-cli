@@ -3,8 +3,8 @@ import logging
 import sys
 import argparse
 import json
-from contextlib import redirect_stdout
-from io import StringIO
+from src.playlistcli.logger import setup_logging
+logger = logging.getLogger("playlistcli")
 from src.playlistcli.analyzers.analyzer import show_stats
 
 from src.playlistcli import (
@@ -55,13 +55,9 @@ def mode_process(data, args):
     pipeline = MusicPipeline(build_filters(args))
 
     if not len(pipeline):
-        print("Warning: no filters selected")
+        logger.warning("No filters selected")
 
-    if args.verbose:
-        return pipeline.process(data)
-
-    with redirect_stdout(StringIO()):
-        return pipeline.process(data)
+    return pipeline.process(data)
 
 
 def mode_analyze(data, args):
@@ -70,8 +66,8 @@ def mode_analyze(data, args):
     for f in build_filters(args):
         playlist(f)
 
-    print("Tracks:", len(playlist))
-    print("History:", playlist.history())
+    logger.info("Tracks: %s", len(playlist))
+    logger.info("History: %s", playlist.history())
 
 
 def mode_stats(data):
@@ -84,39 +80,28 @@ def main() -> int:
     log_path = Path(__file__).parent / "data" / "app.log"
 
     try:
-        log_path.parent.mkdir(parents=True, exist_ok=True)
-        logging.basicConfig(
-            filename=log_path,
-            filemode="a",
-            encoding="utf-8",
-            level=logging.INFO,
-            format="[%(asctime)s] [%(levelname)s] %(message)s",
-            datefmt="%Y-%m-%d %H:%M:%S"
-        )
+        setup_logging(log_path, args.verbose)
     except OSError:
-        print("Error: cannot create log")
+        logging.error("Cannot create log")
         return 2
 
-    logging.info("Application started")
-    logging.info("Arguments: %s", args)
+    logger.info("Application started")
+    logger.debug("Arguments: %s", args)
 
     input_path = Path(args.input)
 
     try:
         text = input_path.read_text(encoding="utf-8")
     except OSError:
-        print("Error: cannot read", input_path)
-        logging.error("Input file error")
+        logger.error("Cannot read %s", input_path)
         return 1
     except UnicodeError:
-        print("Error: invalid encoding")
-        logging.error("Invalid encoding")
+        logger.error("Invalid encoding")
         return 3
 
     try:
         if not text.strip():
-            print("Warning: empty file")
-            logging.warning("Empty input file")
+            logger.warning("Empty input file")
             data = []
         else:
             data = json.loads(text)
@@ -137,15 +122,14 @@ def main() -> int:
                 raise ValueError()
 
     except ValueError:
-        print("Error: invalid JSON format")
-        logging.error("Invalid JSON format")
+        logger.error("Invalid JSON format")
         return 3
 
-    logging.info("Loaded %s tracks", len(data))
-    logging.info("Filters: %s", [
+    logger.info("Loaded %s tracks", len(data))
+    logger.info("Filters: %s", [
         f.__name__ for f in build_filters(args)
     ])
-    logging.info("Mode: %s", args.mode)
+    logger.info("Mode: %s", args.mode)
 
     if args.mode == "process":
         result = mode_process(data, args)
@@ -158,12 +142,10 @@ def main() -> int:
                 encoding="utf-8"
             )
         except OSError:
-            print("Error: cannot write", output_path)
-            logging.error("Output file error")
+            logger.error("Cannot write %s", output_path)
             return 2
 
-        print("Saved:", output_path)
-        logging.info("Saved result: %s", output_path)
+        logger.info("Saved result: %s", output_path)
 
     elif args.mode == "analyze":
         mode_analyze(data, args)
@@ -171,8 +153,8 @@ def main() -> int:
     else:
         mode_stats(data)
 
-    logging.info("Processing completed")
-    logging.info("Application finished")
+    logger.info("Processing completed")
+    logger.info("Application finished")
     return 0
 
 if __name__ == "__main__":

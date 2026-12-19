@@ -1,5 +1,9 @@
+import logging
 from typing import Iterator
 
+
+
+logger = logging.getLogger("playlistcli")
 
 class MusicPipeline:
     """Конвейер обработки музыкальных треков."""
@@ -10,7 +14,7 @@ class MusicPipeline:
     def process(self, tracks: list[dict]) -> list[dict]:
         for f in self.filters:
             tracks = f(tracks)
-            print(f.__name__, tracks)
+            logger.debug("[%s] Remaining tracks: %s", f.__name__, len(tracks))
         return tracks
 
     def __len__(self) -> int:

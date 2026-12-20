@@ -61,7 +61,7 @@ playlist-cli/
 └── REPORT_PROFILING.md
 ```
 
-Папки `factories`, `decorators`, `analyzers` и `pipeline` содержат четыре части ЛР №8. `files.py` отвечает за чтение и запись, `logger.py` — за журнал, `main.py` — за CLI. `fixed_playlist.py`, `test_fixed_playlist.py` и два дополнительных отчёта относятся к ЛР №11. `output.json` и `app.log` не коммитятся.
+Папки `factories`, `decorators`, `analyzers` и `pipeline` содержат четыре части ЛР №8. `files.py` отвечает за чтение и запись, `logger.py` - за журнал, `main.py` - за CLI. `fixed_playlist.py`, `test_fixed_playlist.py` и два дополнительных отчёта относятся к ЛР №11. `output.json` и `app.log` не коммитятся.
 
 ## Установка
 

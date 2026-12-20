@@ -1,8 +1,13 @@
-﻿import logging
+"""Настройка журнала работы программы в консоли и файле."""
+
+import logging
 from pathlib import Path
 
 
-def setup_logging(log_file: Path, verbose: bool = False):
+def setup_logging(
+    log_file: Path, verbose: bool = False
+) -> logging.Logger:
+    """Включает логирование в режиме дозаписи и подробный вывод по флагу."""
     logger = logging.getLogger("playlistcli")
     logger.setLevel(logging.DEBUG)
     logger.propagate = False

@@ -1,5 +1,7 @@
+"""Дымовые тесты компонентов ЛР №8 после рефакторинга."""
+
 import unittest
-from src.playlistcli import Playlist, create_genre_filter
+from playlistcli import Playlist, create_genre_filter
 
 
 class TestPlaylist(unittest.TestCase):

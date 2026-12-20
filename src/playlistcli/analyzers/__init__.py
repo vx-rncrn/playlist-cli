@@ -1,3 +1,5 @@
-from .analyzer import Playlist
+"""Публичный API класса плейлиста и статистики."""
 
-__all__ = ["Playlist"]
+from .analyzer import Playlist, show_stats
+
+__all__ = ["Playlist", "show_stats"]

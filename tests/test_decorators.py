@@ -1,5 +1,7 @@
+"""Дымовые тесты компонентов ЛР №8 после рефакторинга."""
+
 import unittest
-from src.playlistcli import log_calls, count_calls, retry
+from playlistcli import log_calls, count_calls, retry
 
 
 class TestDecorators(unittest.TestCase):

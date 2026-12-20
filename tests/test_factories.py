@@ -1,5 +1,7 @@
+"""Дымовые тесты компонентов ЛР №8 после рефакторинга."""
+
 import unittest
-from src.playlistcli import (
+from playlistcli import (
     create_genre_filter,
     create_duration_filter,
     create_bpm_filter,
